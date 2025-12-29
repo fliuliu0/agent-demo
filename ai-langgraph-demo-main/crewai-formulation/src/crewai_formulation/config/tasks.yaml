@@ -1,0 +1,28 @@
+strategy_task:
+  description: >
+    Call the Strategy Analysis Tool with {product} and return the output.
+  expected_output: JSON with strategies and search_queries
+
+retrieval_task:
+  description: >
+    Extract search_queries from the previous task.
+    Call the Patent Retrieval Tool with those queries and return the output.
+  expected_output: JSON with patent references
+
+extraction_task:
+  description: >
+    Extract references from the previous task.
+    Call the Formulation Extractor Tool with those references and return the output.
+  expected_output: JSON with formulations
+
+generation_task:
+  description: >
+    Extract strategies from task 1 and formulations from task 3.
+    Call the Formulation Generator Tool with both and return the output.
+  expected_output: JSON with generated formulations
+
+refinement_task:
+  description: >
+    If feedback is "No feedback provided", return "No iteration needed."
+    Otherwise, call the Formulation Iterator Tool with feedback and previous formulations, then return the output.
+  expected_output: Message or JSON with refined formulations

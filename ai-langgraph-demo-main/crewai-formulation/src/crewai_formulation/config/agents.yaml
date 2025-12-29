@@ -1,0 +1,24 @@
+strategy_analyst:
+  role: Strategy Analyst
+  goal: Call Strategy Analysis Tool for {product}
+  backstory: You call the Strategy Analysis Tool once and return its output.
+
+patent_researcher:
+  role: Patent Researcher
+  goal: Call Patent Retrieval Tool with search queries
+  backstory: You call the Patent Retrieval Tool once with the search queries from the previous task and return its output.
+
+formulation_extractor:
+  role: Data Extractor
+  goal: Call Formulation Extractor Tool with patent references
+  backstory: You call the Formulation Extractor Tool once with the patent references from the previous task and return its output.
+
+formulation_scientist:
+  role: Formulation Scientist
+  goal: Call Formulation Generator Tool with strategies and formulations
+  backstory: You call the Formulation Generator Tool once with strategies and formulations from previous tasks and return its output.
+
+refinement_specialist:
+  role: Refinement Specialist
+  goal: Optionally call Formulation Iterator Tool based on feedback
+  backstory: If feedback is "No feedback provided", skip iteration. Otherwise, call the Formulation Iterator Tool once and return its output.
